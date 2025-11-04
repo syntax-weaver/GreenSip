@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GreenSip | Organic Smoothie & Juice Café</title>
+  <link rel="icon" href="images/logo.png" type="image/png">
+
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+
+  <!-- Swiper CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+  <!-- AOS (Animate On Scroll) -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: url('images/hero_2.jpg') center/cover no-repeat fixed;
+      color: #f9f9f9;
+      scroll-behavior: smooth;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: rgba(100, 100, 100, 0.3);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+      border-radius: 10px;
+      transition: background 0.3s ease;
+    }
+
+    /* .navbar:hover {
+      background: rgba(255, 255, 255, 0.35);
+    } */
+
+    .navbar-brand {
+      font-size: 1.75rem;
+      font-weight: 600;
+      color: #2b9348 !important;
+    }
+
+    .nav-link {
+      color: #fff !important;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .nav-link:hover {
+      color: #9ef01a !important;
+    }
+
+    /* Hero */
+    .hero-section {
+        
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: rgba(0, 0, 0, 0.1);
+      /* backdrop-filter: blur(6px); */
+    }
+
+    .hero-content, 
+    #about {
+        padding-block: 10rem;
+    }
+
+    .hero-section h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      color: #fff;
+    }
+
+    .hero-section p {
+      font-size: 1.1rem;
+      max-width: 650px;
+      margin: 1rem auto 2rem;
+      color: #f1f1f1;
+    }
+
+    /* Glassmorphism Card */
+    .glass {
+      background: rgba(100, 100, 100, 0.2);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+      border-radius: 20px;
+      color: #f8f8f8;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      color: #fff;
+      text-align: center;
+      margin-bottom: 5rem;
+    }       
+
+    .btn-gradient {
+        position: relative;
+        display: inline-block;
+        background: linear-gradient(135deg,  #69f945, #2b9348, #afdb35);
+        color: #fff;
+        font-weight: 500;
+        letter-spacing: 0.5px;
+        border: none;
+        border-radius: 12px;
+        padding: 0.8rem 2rem;
+        transition: all 0.4s ease;
+        overflow: hidden;
+        z-index: 1;
+        box-shadow: 0 4px 15px rgba(86, 171, 47, 0.3);
+        }
+
+        /* Soft gradient overlay for depth */
+    .btn-gradient::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.3), transparent 40%);
+        opacity: 0;
+        transition: opacity 0.5s ease;
+        z-index: 0;
+    }
+
+        /* Modern hover effect with glow and slight movement */
+    .btn-gradient:hover {
+        color: #fff;
+        transform: translateY(-2px) scale(1.02);
+        box-shadow: 0 8px 20px rgba(86, 171, 47, 0.4);
+    }
+
+    .btn-gradient:hover::before {
+        opacity: 1;
+    }
+
+    /* Optional pressed effect */
+    .btn-gradient:active {
+        transform: translateY(1px) scale(0.98);
+        box-shadow: 0 4px 10px rgba(86, 171, 47, 0.25);
+    }
+
+
+    /* Cards */
+    .service-card img {
+      border-radius: 15px;
+      width: 100%;
+      height: 30rem;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .service-card:hover img {
+      transform: scale(1.05);
+    }
+
+    /* Testimonials */
+    .swiper {
+      width: 100%;
+      max-width: 900px;
+    }
+
+    .swiper-slide {
+      background: rgba(100,100,100,0.3);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 25px;
+      padding: 3rem;
+      color: #fff;
+    }
+
+    .form-control:focus {
+      background: rgba(100, 100, 100, 0.2);
+      backdrop-filter: blur(6px);
+      border: 1px solid #2b9348 !important;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+      border-radius: 10px;
+      color: #f8f8f8;
+    }
+
+    input::placeholder,
+        textarea::placeholder {
+        color: whitesmoke !important; 
+        opacity: 0.6 !important;     
+    }
+
+    /* Footer */
+    footer {
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(8px);
+      color: #ddd;
+    }
+
+    footer a {
+      color: #9ef01a;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: #70e000;
+    }
+
+    @media (max-width: 768px) {
+      .hero-section h1 {
+        font-size: 2.2rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">GreenSip</a>
+      <button class="navbar-toggler text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#menu">Menu</a></li>
+          <li class="nav-item"><a class="nav-link" href="#testimonials">Testimonials</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-section text-center d-flex flex-column justify-content-center" id="hero">
+    <div class="container glass hero-content">
+        <div data-aos="fade-up">
+            <h1>Pure Goodness in Every Sip</h1>
+            <p>Freshly blended smoothies and juices crafted with 100% organic fruits, greens, and love.</p>
+            <a href="#menu" class="btn-gradient">Explore Our Menu</a>
+        </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="py-5">
+    <div class="container glass p-5" data-aos="fade-up">
+      <h2 class="section-title">About GreenSip</h2>
+      <div class="row align-items-center g-5">
+        <div class="col-md-6">
+          <img src="images/about_2.jpg" alt="About GreenSip" class="img-fluid rounded-4 shadow-lg">
+        </div>
+        <div class="col-md-6">
+          <p>At <strong>GreenSip</strong>, we believe wellness starts with what you drink. Our mission is to blend delicious, nutrient-packed smoothies and juices made from responsibly sourced organic ingredients.</p>
+          <p>Partnering with local farms, we ensure each sip bursts with freshness and flavor — crafted to nourish body and mind. Whether it’s a morning energy boost or a refreshing afternoon treat, GreenSip delivers pure vitality in every cup.</p>
+          <a href="#menu" class="btn-gradient mt-3">Discover More</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu / Services Section -->
+  <section id="menu" class="py-5">
+    <div class="container glass p-5">
+      <h2 class="section-title" data-aos="fade-up">Our Specialties</h2>
+      <div class="row g-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="col-md-4">
+          <div class="glass p-4 text-center service-card">
+            <img src="images/service_1.jpg" alt="Smoothies" class="img-fluid mb-3">
+            <h4 class="text-success fw-semibold">Signature Smoothies</h4>
+            <p>Power blends of fruits, nuts, and superfoods — crafted for energy and taste.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="glass p-4 text-center service-card">
+            <img src="images/service_2.jpg" alt="Juices" class="img-fluid mb-3">
+            <h4 class="text-success fw-semibold">Cold-Pressed Juices</h4>
+            <p>Pure, raw, and vibrant juices packed with vitamins for your daily detox.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="glass p-4 text-center service-card">
+            <img src="images/service_3.jpg" alt="Bowls" class="img-fluid mb-3">
+            <h4 class="text-success fw-semibold">Organic Bowls</h4>
+            <p>Wholesome smoothie bowls topped with granola, seeds, and tropical fruit.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="testimonials" class="py-5">
+    <div class="container glass p-5 text-center">
+      <h2 class="section-title" data-aos="fade-up">What Our Customers Say</h2>
+      <div class="swiper mySwiper" data-aos="fade-up" data-aos-delay="100">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide">
+            <p class="fst-italic">“GreenSip smoothies are my morning ritual! So fresh, and I can taste the quality in every sip.”</p>
+            <h5 class="text-success fw-semibold mt-3">— Emma L.</h5>
+          </div>
+          <div class="swiper-slide">
+            <p class="fst-italic">“Absolutely love their juice cleanses — they taste amazing and make me feel so energized.”</p>
+            <h5 class="text-success fw-semibold mt-3">— James P.</h5>
+          </div>
+          <div class="swiper-slide">
+            <p class="fst-italic">“The atmosphere, the staff, the taste — everything about GreenSip feels natural and uplifting.”</p>
+            <h5 class="text-success fw-semibold mt-3">— Olivia R.</h5>
+          </div>
+        </div>
+        <div class="swiper-pagination mt-4"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="py-5">
+    <div class="container glass p-5 text-center">
+      <h2 class="section-title" data-aos="fade-up">Get in Touch</h2>
+      <div class="glass p-5 mx-auto" style="max-width: 600px;" data-aos="fade-up">
+        <form>
+          <div class="mb-3">
+            <input type="text" class="form-control glass text-light rounded-4 p-3 border-1" placeholder="Your Name" required>
+          </div>
+          <div class="mb-3">
+            <input type="email" class="form-control glass text-light rounded-4 p-3 border-1" placeholder="Your Email" required>
+          </div>
+          <div class="mb-3">
+            <textarea class="form-control glass rounded-4 p-3 border-1" rows="4" placeholder="Your Message" required></textarea>
+          </div>
+          <button type="submit" class="btn-gradient w-100">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-4 text-center">
+    <p class="mb-0">© 2025 GreenSip Organic Café. All rights reserved.</p>
+  </footer>
+
+  <!-- JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 900, once: true });
+
+    var swiper = new Swiper(".mySwiper", {
+      loop: true,
+      autoplay: { delay: 3500 },
+      pagination: { el: ".swiper-pagination", clickable: true },
+    });
+  </script>
+</body>
+</html>
